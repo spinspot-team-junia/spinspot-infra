@@ -8,5 +8,5 @@ alert_email = "hourey-tiafi-wouya.samha-salwa-loua@student.junia.com"
 admin_ip_addresses = ["176.165.57.161"]
 
 # Step 1: false (no image in ACR yet). Step 2: true after pushing the image.
-deploy_apps   = false
+deploy_apps   = true
 app_image_tag = "v1"
