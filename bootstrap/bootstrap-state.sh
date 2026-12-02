@@ -9,10 +9,11 @@
 #   ./bootstrap/bootstrap-state.sh "team-xx" "teammate1@junia.com teammate2@junia.com"
 # ---------------------------------------------------------------------------
 set -euo pipefail
+export MSYS_NO_PATHCONV=1  # Git Bash on Windows: keep /subscriptions/... paths intact
 
 OWNER="${1:?usage: $0 <owner-tag> [\"teammate emails\"]}"
 TEAMMATES="${2:-}"
-LOCATION="${LOCATION:-francecentral}"
+LOCATION="${LOCATION:-switzerlandnorth}"
 RG="rg-spinspot-tfstate"
 SA="sttfstate$(openssl rand -hex 3)"   # must be globally unique
 CONTAINER="tfstate"

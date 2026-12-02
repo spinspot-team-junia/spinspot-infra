@@ -17,7 +17,7 @@ variable "environment" {
 variable "location" {
   description = "Azure region. Check which regions your Azure for Students subscription allows."
   type        = string
-  default     = "francecentral"
+  default     = "switzerlandnorth"
 }
 
 variable "owner" {
