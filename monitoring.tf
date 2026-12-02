@@ -60,7 +60,7 @@ resource "azurerm_monitor_metric_alert" "availability" {
   count               = local.apps
   name                = "alert-${local.name}-availability"
   resource_group_name = azurerm_resource_group.main.name
-  scopes              = [
+  scopes = [
     azurerm_application_insights_standard_web_test.health[0].id,
     azurerm_application_insights.main.id,
   ]
@@ -151,7 +151,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "report_failed" {
   tags                  = local.tags
 
   criteria {
-    query = <<-KQL
+    query                   = <<-KQL
       ContainerAppConsoleLogs_CL
       | where Log_s has "Report failed"
     KQL
@@ -181,15 +181,15 @@ resource "azurerm_application_insights_workbook" "dashboard" {
 
   data_json = jsonencode({
     version = "Notebook/1.0"
-    items   = [
+    items = [
       {
         type    = 1
         name    = "title"
         content = { json = "# 🧺 SpinSpot — operations\nTraffic, errors, latency and reporter job runs (last 24 h)." }
       },
       {
-        type    = 3
-        name    = "requests"
+        type = 3
+        name = "requests"
         content = {
           version       = "KqlItem/1.0"
           title         = "Requests per 5 min by status code"
@@ -201,8 +201,8 @@ resource "azurerm_application_insights_workbook" "dashboard" {
         }
       },
       {
-        type    = 3
-        name    = "latency"
+        type = 3
+        name = "latency"
         content = {
           version       = "KqlItem/1.0"
           title         = "Response time (ms): average and p95"
@@ -214,8 +214,8 @@ resource "azurerm_application_insights_workbook" "dashboard" {
         }
       },
       {
-        type    = 3
-        name    = "availability"
+        type = 3
+        name = "availability"
         content = {
           version       = "KqlItem/1.0"
           title         = "Availability (%) by test location"
@@ -227,8 +227,8 @@ resource "azurerm_application_insights_workbook" "dashboard" {
         }
       },
       {
-        type    = 3
-        name    = "reporter"
+        type = 3
+        name = "reporter"
         content = {
           version       = "KqlItem/1.0"
           title         = "Reporter job logs"

@@ -68,7 +68,7 @@ resource "azurerm_role_assignment" "deployer_kv_officer" {
 # RBAC takes ~1 min to propagate before we can write secrets.
 resource "time_sleep" "rbac_propagation" {
   create_duration = "60s"
-  depends_on      = [
+  depends_on = [
     azurerm_role_assignment.deployer_kv_officer,
     azurerm_role_assignment.app_kv_secrets_user,
     azurerm_role_assignment.app_acr_pull,
